@@ -260,10 +260,13 @@ namespace NoAIArt
                             MelonLogger.Warning($"This blocklist ({blockListPath}) has a update URL that does not match\n {pattern}\nNot updating.");
                         }
 
-                        BlockLists.Add(deserealizedBlockList);
-                        worldTally += deserealizedBlockList.Worlds.Count;
-                        propTally += deserealizedBlockList.Props.Count;
-                        avatarTally += deserealizedBlockList.Avatars.Count;
+                        if (deserealizedBlockList != null)
+                        {
+                            BlockLists.Add(deserealizedBlockList);
+                            worldTally += deserealizedBlockList.Worlds.Count;
+                            propTally += deserealizedBlockList.Props.Count;
+                            avatarTally += deserealizedBlockList.Avatars.Count;
+                        }
                     }
                     catch (Exception e)
                     {
@@ -412,13 +415,13 @@ namespace NoAIArt
                             }
                             if (!skip)
                             {
-                                GameObject? result;
+                                //GameObject? result;
                                 try
                                 {
                                     failed = false;
                                     RemoveBlockedWorldObject(objectSpec, parrent.transform.GetChild(i).gameObject);
                                 }
-                                catch(UnityEngine.UnityException e)
+                                catch (UnityEngine.UnityException)
                                 {
                                     failed = true;
                                     MelonLogger.Warning($"Your IndexRange under {parrent.name} went out of bounds.\n Your blocklist probably has nested ranges that are too big...");
@@ -629,11 +632,11 @@ namespace NoAIArt
             [HarmonyPatch(typeof(CVRWorld), nameof(CVRWorld.Start))]
             public static void After_CVRWorldStart()
             {
-                foreach(BlockList blockList in BlockLists)
+                foreach (BlockList blockList in BlockLists)
                 {
-                    foreach(BlockedWorld blockedWorld in blockList.Worlds)
+                    foreach (BlockedWorld blockedWorld in blockList.Worlds)
                     {
-                        if(Instances.CurrentWorldId == blockedWorld.Id)
+                        if (Instances.CurrentWorldId == blockedWorld.Id)
                         {
                             MelonLogger.Msg(System.ConsoleColor.Red, $"World in block list, removing blocked objects: {Instances.CurrentWorldId}");
                             if (blockedWorld.Skybox != "Untouched")
@@ -679,8 +682,15 @@ namespace NoAIArt
                 }
             }
 
+            
+
             [HarmonyPrefix]
-            [HarmonyPatch(typeof(CVRSelfModerationManager), nameof(CVRSelfModerationManager.GetPropVisibility))]
+            [HarmonyPatch(
+                typeof(CVRSelfModerationManager), 
+                nameof(CVRSelfModerationManager.GetPropVisibility), 
+                new Type[] { typeof(string), typeof(string), typeof(bool), typeof(bool) }, 
+                new ArgumentType[] { ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Out }
+            )]
             internal static bool OnGetPropVisibility(string userId, string propId, out bool wasForceHidden, out bool wasForceShown)
             {
                 wasForceShown = false;
@@ -707,7 +717,12 @@ namespace NoAIArt
             }
 
             [HarmonyPrefix]
-            [HarmonyPatch(typeof(CVRSelfModerationManager), nameof(CVRSelfModerationManager.GetAvatarVisibility))]
+            [HarmonyPatch(
+                typeof(CVRSelfModerationManager), 
+                nameof(CVRSelfModerationManager.GetAvatarVisibility), 
+                new Type[] { typeof(string), typeof(string), typeof(bool), typeof(bool) }, 
+                new ArgumentType[] {ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Out }
+            )]
             internal static bool GetAvatarVisibility(string userId, string avatarId, out bool wasForceHidden, out bool wasForceShown)
             {
                 wasForceHidden = false;
