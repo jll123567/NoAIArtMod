@@ -629,8 +629,8 @@ namespace NoAIArt
         internal class HarmonyPatches
         {
             [HarmonyPostfix]
-            [HarmonyPatch(typeof(CVRWorld), nameof(CVRWorld.Start))]
-            public static void After_CVRWorldStart()
+            [HarmonyPatch(typeof(CVRWorld), nameof(CVRWorld.Awake))]
+            public static void After_CVRWorldAwake()
             {
                 foreach (BlockList blockList in BlockLists)
                 {
