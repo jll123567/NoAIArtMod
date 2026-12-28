@@ -20,9 +20,6 @@
     <Reference Include="Assembly-CSharp">
       <HintPath>.ManagedLibs\Assembly-CSharp.dll</HintPath>
     </Reference>
-    <Reference Include="Assembly-CSharp-firstpass">
-      <HintPath>.ManagedLibs\Assembly-CSharp-firstpass.dll</HintPath>
-    </Reference>
     <Reference Include="MelonLoader">
       <HintPath>..\..\PlayerColorOutfits\.ManagedLibs\MelonLoader.dll</HintPath>
     </Reference>
@@ -49,9 +46,6 @@
     </Reference>
     <Reference Include="UnityEngine.InputModule">
       <HintPath>.ManagedLibs\UnityEngine.InputModule.dll</HintPath>
-    </Reference>
-    <Reference Include="Valve.Newtonsoft.Json">
-      <HintPath>.ManagedLibs\Valve.Newtonsoft.Json.dll</HintPath>
     </Reference>
   </ItemGroup>
 
