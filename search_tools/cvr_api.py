@@ -110,17 +110,17 @@ def generate_user_uploads_results(items):
     world_html = ""
     for world in items["worlds"]:
         desc = get_world(world['id'])["description"]
-        world_html += f"      <hr><ul><li>id: {world['id']}</li><li>name: {world['name']}</li><li><img src=\"{world['imageUrl']}\"></li><li>{desc}</li></ul>\n"
+        world_html += f"      <hr><ul><li>id: <a href=\"chilloutvr://details/world?id={world['id']}\">{world['id']}</a></li><li>name: {world['name']}</li><li><img src=\"{world['imageUrl']}\"></li><li>{desc}</li></ul>\n"
     world_html = f"    <ul>\n{world_html}</ul>\n"
     avatar_html = ""
     for avatar in items["avatars"]:
         desc = get_avatar(avatar['id'])["description"]
-        avatar_html += f"      <hr><ul><li>id: {avatar['id']}</li><li>name: {avatar['name']}</li><li><img src=\"{avatar['imageUrl']}\"></li><li>{desc}</li></ul>\n"
+        avatar_html += f"      <hr><ul><li>id: <a href=\"chilloutvr://details/avatar?id={avatar['id']}\">{avatar['id']}</a></li><li>name: {avatar['name']}</li><li><img src=\"{avatar['imageUrl']}\"></li><li>{desc}</li></ul>\n"
     avatar_html = f"    <ul>\n{avatar_html}</ul>\n"
     prop_html = ""
     for prop in items["props"]:
         desc = get_prop(prop['id'])["description"]
-        prop_html += f"      <hr><ul><li>id: {prop['id']}</li><li>name: {prop['name']}</li><li><img src=\"{prop['imageUrl']}\"></li><li>{desc}</li></ul>\n"
+        prop_html += f"      <hr><ul><li>id: <a href=\"chilloutvr://details/prop?id={prop['id']}\">{prop['id']}</a></li><li>name: {prop['name']}</li><li><img src=\"{prop['imageUrl']}\"></li><li>{desc}</li></ul>\n"
     prop_html = f"    <ul>\n{prop_html}</ul>\n"
     full_page = f"<!DOCTYPE html>\n<html>\n  <body>\n    <h2>Worlds</h2>\n{world_html}    <h2>Avatars</h2>\n{avatar_html}    <h2>Props</h2>\n{prop_html}  </body>\n</html>"
     with open("results.html", "w", encoding='utf-8') as results_page:
@@ -132,10 +132,10 @@ if __name__ == "__main__":
     print("Auth")
     authenticate()  # Put an email and password on separate lines for this in ./login
     print("Get items")
-    items = get_search_results(" AI ")
-    # items = get_user_public_uploads("")
+    #items = get_search_results(" AI ")
+    items = get_user_public_uploads("6a30fba5-8195-2451-f1bc-7c530b2e99ae")
     print("Filter items")
-    # items = filter_older_than(datetime.datetime.strptime("", "%m/%d/%Y"), items)
+    items = filter_older_than(datetime.datetime.strptime("12/07/2025", "%m/%d/%Y"), items)
     items = filter_already_blocked(items)
     print("Create results")
     generate_user_uploads_results(items)
