@@ -702,7 +702,7 @@
           "SearchType": "Index",
           "SearchPattern": "24",
           "Name": "Rainie Love (Sifeng version) is an ai generated cover of Raine Love by Raine Yang. Here's the original: https://www.youtube.com/watch?v=BQ40fx47MeU",
-          "Behavior": "Delete"
+          "Behavior": "NoSound"
         }
       ],
       "Id": "460dead6-de07-4862-a544-91f2eda13f0e",
