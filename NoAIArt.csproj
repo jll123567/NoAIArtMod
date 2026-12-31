@@ -38,6 +38,9 @@
     <Reference Include="UnityEngine.AnimationModule">
       <HintPath>..\..\PlayerColorOutfits\.ManagedLibs\UnityEngine.AnimationModule.dll</HintPath>
     </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>.ManagedLibs\UnityEngine.AudioModule.dll</HintPath>
+    </Reference>
     <Reference Include="UnityEngine.CoreModule">
       <HintPath>..\..\PlayerColorOutfits\.ManagedLibs\UnityEngine.CoreModule.dll</HintPath>
     </Reference>

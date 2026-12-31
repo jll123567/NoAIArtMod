@@ -32,6 +32,7 @@ namespace NoAIArt
         Nothing,
         Delete,
         NoRender,
+        NoSound,
         ChangeMaterial,
         Move
     }
@@ -95,7 +96,19 @@ namespace NoAIArt
             }
             else if (SearchType == SearchTypes.Index)
             {
-                blockedWorldObject.SearchPattern = transform.GetSiblingIndex().ToString();
+                // Handle being at the hierarchy root different from being a child.
+                if (transform.root == transform)
+                {
+                    var rootGos = SceneManager.GetActiveScene().GetRootGameObjects();
+                    for (int i = 0; i < rootGos.Length; i++)
+                    {
+                        if (rootGos[i].transform == transform) blockedWorldObject.SearchPattern = i.ToString();
+                    }
+                }
+                else {
+                    blockedWorldObject.SearchPattern = transform.GetSiblingIndex().ToString();
+                }
+                    
             }
             // Remove invalid (-1) entries.
             for (int i = MaterialReplacementIndicies.Count - 1; i >= 0; i--) if (MaterialReplacementIndicies[i] == -1) MaterialReplacementIndicies.RemoveAt(i);
@@ -475,6 +488,11 @@ namespace NoAIArt
                     {
                         UnityEngine.Object.Destroy(sm);
                     }
+                }
+                else if (objectSpec.Behavior == Behaviors.NoSound)  // Remove mesh renderers.
+                {
+                    MelonLogger.Msg($"Removing audiosources on {current}: {current.GetComponent<AudioSource>()}");
+                    UnityEngine.Object.Destroy(current.GetComponent<AudioSource>());
                 }
                 else if (objectSpec.Behavior == Behaviors.ChangeMaterial)  // Change mesh renderer materials.
                 {
