@@ -676,6 +676,144 @@
         ],
         "Id": "e6a51031-6f63-4379-b1d2-b22c83084c4a",
         "Name": "Christmas skiing hill in the snowy woods."
+    },
+    {
+      "Id": "a0e2ad60-cff6-44fe-b861-aae0e3be218e",
+      "Objects": [
+        {
+          "SearchType": "Index",
+          "SearchPattern": "24",
+          "Name": "ad board stuff",
+          "Children": [
+            {
+              "SearchType": "Name",
+              "SearchPattern": "lonewolf card (1)",
+              "Name": "Generated Card Graphic",
+              "Behavior": "Delete"
+            }
+          ],
+          "Behavior": "Nothing"
+        }
+      ]
+    },
+    {
+      "Objects": [
+        {
+          "SearchType": "Index",
+          "SearchPattern": "24",
+          "Name": "Rainie Love (Sifeng version) is an ai generated cover of Raine Love by Raine Yang. Here's the original: https://www.youtube.com/watch?v=BQ40fx47MeU",
+          "Behavior": "Delete"
+        }
+      ],
+      "Id": "460dead6-de07-4862-a544-91f2eda13f0e",
+      "Name": "Chinese Cafe"
+    },
+    {
+      "Objects": [
+        {
+          "Children": [
+            {
+              "Children": [
+                {
+                  "SearchType": "Index",
+                  "SearchPattern": "1",
+                  "Name": "Generated Textures",
+                  "MaterialReplacementIndicies": [0],
+                  "Behavior": "ChangeMaterial"
+                }
+              ],
+              "SearchType": "IndexRange",
+              "SearchPattern": "146,151",
+              "Name": "NewPoster",
+              "Behavior": "Nothing"
+            }
+          ],
+          "SearchType": "Index",
+          "SearchPattern": "11",
+          "Behavior": "Nothing"
+        }
+      ],
+      "Id": "3c94fb85-2dd2-4a0b-bd27-d3a04141c9c4",
+      "Name": "CS:GO Iguess",
+    },
+    {
+      "Objects": [
+        {
+          "Children": [
+            {
+              "SearchType": "IndexRange",
+              "SearchPattern": "68,73",
+              "Name": "Cafe_Menu",
+              "Behavior": "Delete"
+            },
+            {
+              "SearchType": "IndexRange",
+              "SearchPattern": "848,853",
+              "Name": "Neon Sign",
+              "Behavior": "Delete"
+            },
+            {
+              "SearchType": "Index",
+              "SearchPattern": "205",
+              "Name": "Valet Parking",
+              "Behavior": "Delete"
+            },
+            {
+              "SearchType": "Index",
+              "SearchPattern": "206",
+              "Name": "Valet Parking",
+              "Behavior": "Delete"
+            },
+            {
+              "SearchType": "Index",
+              "SearchPattern": "500",
+              "Name": "Valet Parking",
+              "Behavior": "Delete"
+            },
+            {
+              "SearchType": "Index",
+              "SearchPattern": "612",
+              "Name": "Valet Parking",
+              "Behavior": "Delete"
+            },
+            {
+              "SearchType": "Index",
+              "SearchPattern": "940",
+              "Name": "Neon Sign",
+              "Behavior": "Delete"
+            }
+          ],
+          "SearchType": "Index",
+          "SearchPattern": "6",
+          "Name": "Environment",
+          "Behavior": "Nothing"
+        },
+        {
+          "Children": [
+            {
+              "Children": [
+                {
+                  "SearchType": "Index",
+                  "SearchPattern": "2",
+                  "Name": "MB_Starlite_Hotel_LOD0",
+                  "MaterialReplacementIndicies": [8,9],
+                  "Behavior": "ChangeMaterial"
+                }
+              ],
+              "SearchType": "Index",
+              "SearchPattern": "4",
+              "Name": "MB_Starlite_Hotel",
+              "Behavior": "Nothing"
+            }
+          ],
+          "SearchType": "Index",
+          "SearchPattern": "14",
+          "Name": "Optimized_Building",
+          "Behavior": "Nothing"
+        }
+      ],
+      "Id": "41cf0e6d-bb7d-474f-a391-953f717c15a4",
+      "Name": "miami"
     }
   ],
     "Avatars": [
