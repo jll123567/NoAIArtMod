@@ -814,6 +814,28 @@
       ],
       "Id": "41cf0e6d-bb7d-474f-a391-953f717c15a4",
       "Name": "miami"
+    },
+    {
+      "Objects": [
+        {
+          "Children": [
+            {
+              "Children": [],
+              "SearchType": "IndexRange",
+              "SearchPattern": "0,172,3",
+              "Name": "All of it execpt collisions, lol.",
+              "Behavior": "Delete"
+            }
+          ],
+          "SearchType": "Index",
+          "SearchPattern": "0",
+          "Name": "CopiumWorld",
+          "Behavior": "Nothing"
+        }
+      ],
+      "Id": "ab54431f-bcf9-45e0-9521-42a082e9a0c2",
+      "Name": "The Fucking Casino.",
+      "Skybox": "Default"
     }
   ],
     "Avatars": [
